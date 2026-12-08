@@ -20,7 +20,8 @@ const PHONE = "(760) 214-9903";
 const LICENSE = "CSLB Lic. #421785";
 // No response-time claim is on file in proof.md, so the line under the buttons names the next step instead.
 const RESPONSE_TIME = "";
-const CTA = "Book my custom design meeting";
+const CTA = "Book my design meeting & estimate";
+const OFFER = "Custom Design Meeting & Free Estimate with Ed";
 // Video testimonials, reviews and case studies stay hidden until Ed's real ones are on file (12 Nov 2026).
 const SHOW_PROOF = false;
 
@@ -66,21 +67,18 @@ export function AduLanding({ c }: { c: AduContent }) {
         </div>
 
         {/* Hero */}
-        <section style={{ padding: "var(--section-y) 0" }}>
-          <div className="gw-container" style={{ display: "grid", gap: "var(--space-8)", justifyItems: "center", textAlign: "center", maxWidth: "880px" }}>
+        <section style={{ padding: "var(--space-6) 0 var(--section-y)" }}>
+          <div className="gw-container lp-2up-form" style={{ display: "grid", gap: "var(--space-9)", alignItems: "start" }}>
+          <div style={{ display: "grid", gap: "var(--space-7)", justifyItems: "start" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", font: "var(--type-body-lg)", color: "var(--text-brand)" }}>
               <Icon name="search" size={18} color="var(--text-brand)" />
               {c.eyebrow}
             </span>
-            <h1 style={{ font: "var(--type-display-xl)", letterSpacing: "var(--track-display)", color: "var(--text-strong)", margin: 0, maxWidth: "20ch" }}>
+            <h1 style={{ font: "var(--type-display-xl)", letterSpacing: "var(--track-display)", color: "var(--text-strong)", margin: 0, maxWidth: "16ch" }}>
               {c.h1} in <City fallback={MAIN_CITY} />
             </h1>
             <p style={{ font: "var(--type-body-lg)", color: "var(--text-muted)", margin: 0, maxWidth: "52ch" }}>{c.sub}</p>
-            <div style={{ display: "flex", gap: "var(--space-4)", flexWrap: "wrap", justifyContent: "center" }}>
-              <a href="#lead-form" className="ms-btn ms-btn--primary" data-l>{CTA} <Icon name="arrow-right" size={17} /></a>
-              <CalmCallLink phone={PHONE} className="ms-btn ms-btn--outline" />
-            </div>
-            <ul style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-7)", justifyContent: "center", margin: 0, padding: 0, listStyle: "none" }}>
+            <ul style={{ display: "grid", gap: "var(--space-3)", margin: 0, padding: 0, listStyle: "none" }}>
               {[
                 ["shield-check", "10-year warranty, ADUs included"],
                 ["clock", "Building in North County since 1977"],
@@ -92,6 +90,16 @@ export function AduLanding({ c }: { c: AduContent }) {
               ))}
             </ul>
             <AvatarCluster people={["EM"]} label="Ed Mullen, owner. He runs every design meeting himself." style={{ marginTop: "var(--space-2)" }} />
+          </div>
+          {/* The form sits in the hero (8 Dec 2026): 80 clicks, 0 leads with it 7,600px down on mobile. */}
+          <div id="lead-form" style={{ display: "grid", gap: "var(--space-5)", padding: "var(--space-8)", background: "var(--surface-card)", border: "var(--border-hairline) solid var(--line-hairline)", borderRadius: "var(--radius-card)", boxShadow: "var(--shadow-md)", scrollMarginTop: "16px" }}>
+            <div style={{ display: "grid", gap: "6px" }}>
+              <strong style={{ font: "var(--type-h3)", color: "var(--text-strong)" }}>{OFFER}</strong>
+              <span style={{ font: "var(--type-body-sm)", color: "var(--text-muted)" }}>Ed walks your lot and you leave with a fixed-price estimate. Pricing starts at $400 a square foot.</span>
+            </div>
+            <CalmLeadForm business={BUSINESS} phone={PHONE} page={c.slug} cta={CTA} defaultType={c.defaultType} />
+            <span style={{ font: "var(--type-caption)", color: "var(--text-muted)" }}>Prefer to talk? <CalmCallLink phone={PHONE} className="" /></span>
+          </div>
           </div>
           {/* Founder video slot. The poster is a real Mullen home until Ed films his 60 seconds. */}
           <div className="gw-container" style={{ marginTop: "var(--space-9)" }}>
@@ -243,10 +251,10 @@ export function AduLanding({ c }: { c: AduContent }) {
         </>)}
 
         {/* The close */}
-        <section id="lead-form" style={{ padding: "var(--section-y) 0" }}>
+        <section id="lead-form-2" style={{ padding: "var(--section-y) 0" }}>
           <div className="gw-container lp-2up-form" style={{ display: "grid", gap: "var(--space-12)", alignItems: "start" }}>
             <div style={{ display: "grid", gap: "var(--space-6)" }}>
-              <span className="ms-sh__eyebrow">Free custom design meeting</span>
+              <span className="ms-sh__eyebrow">Custom Design Meeting &amp; Free Estimate</span>
               <h2 style={{ margin: 0, font: "var(--type-display)", letterSpacing: "var(--track-display)", color: "var(--text-strong)", maxWidth: "14ch" }}>{c.closeTitle}</h2>
               <p style={{ margin: 0, font: "var(--type-body-lg)", color: "var(--text-muted)", maxWidth: "var(--container-text)" }}>
                 Send this and Ed calls you to set up a time to walk your lot. You leave the meeting with a free estimate.
